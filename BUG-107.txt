@@ -1,0 +1,5 @@
+Bug ID: BUG-107
+Title: Search results not displaying
+Description: Search results are not displaying after entering a valid keyword.
+Reproduction Steps: Open search page, enter a keyword and click Search.
+Status: Open

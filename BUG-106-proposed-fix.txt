@@ -1,0 +1,17 @@
+CODE FIX AGENT - PROPOSED CHANGE
+
+Bug ID: BUG-106
+Bug Title: Password reset email not received
+Reproduction Steps: Open forgot password page, enter email and request password reset.
+
+Affected Area: Authentication
+
+Proposed Code Changes:
+1. Validate login credentials.
+2. Check authentication logic.
+3. Handle invalid credentials securely.
+
+Implementation Status: PROPOSAL GENERATED
+
+Developer Review: REQUIRED
+Original source code has not been modified.

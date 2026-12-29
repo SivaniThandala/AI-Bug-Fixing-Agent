@@ -1,0 +1,30 @@
+
+BUG ID: BUG-110
+
+TITLE: Out-of-stock product added to shopping cart
+
+PRIORITY: HIGH
+
+MODULE: Shopping Cart / Inventory
+
+DESCRIPTION:
+The shopping cart should prevent customers from adding
+products when their available stock is zero.
+
+REPRODUCTION STEPS:
+1. Open the online shopping application.
+2. Select a product with zero available stock.
+3. Attempt to add that product to the cart.
+4. Check whether the product is added.
+
+EXPECTED RESULT:
+The application should display an out-of-stock message
+and prevent the product from being added.
+
+ACTUAL RESULT:
+The application may allow the product to be added.
+
+AFFECTED FILE:
+sample-app/ecommerce-app/src/Cart.java
+
+STATUS: REPRODUCED

@@ -1,0 +1,30 @@
+
+BUG ID: BUG-109
+
+TITLE: Incorrect total amount during checkout
+
+PRIORITY: HIGH
+
+MODULE: Shopping Cart / Checkout
+
+DESCRIPTION:
+The checkout system calculates an incorrect total amount
+when customers add multiple products to their cart.
+
+REPRODUCTION STEPS:
+1. Open the online shopping application.
+2. Add Laptop (Product ID: 101, Price: Rs. 55000).
+3. Add Headphones (Product ID: 103, Price: Rs. 2000).
+4. View the shopping cart.
+5. Check the calculated total.
+
+EXPECTED RESULT:
+Total amount should be Rs. 57000.
+
+ACTUAL RESULT:
+Total amount is displayed as Rs. 2000.
+
+AFFECTED FILE:
+sample-app/ecommerce-app/src/Cart.java
+
+STATUS: OPEN

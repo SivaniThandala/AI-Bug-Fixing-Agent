@@ -1,0 +1,5 @@
+Bug ID: BUG-103
+Title: Dashboard data not displaying
+Description: Customer dashboard does not display account information.
+Reproduction Steps: Login and navigate to customer dashboard.
+Status: Open

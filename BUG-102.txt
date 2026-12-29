@@ -1,0 +1,5 @@
+Bug ID: BUG-102
+Title: Payment transaction failed
+Description: Payment fails even when valid payment details are entered.
+Reproduction Steps: Open payment page, enter details and submit payment.
+Status: Open

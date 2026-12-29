@@ -1,0 +1,5 @@
+Bug ID: BUG-106
+Title: Password reset email not received
+Description: User does not receive the password reset email.
+Reproduction Steps: Open forgot password page, enter email and request password reset.
+Status: Open

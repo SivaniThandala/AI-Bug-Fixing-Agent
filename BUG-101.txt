@@ -1,0 +1,5 @@
+Bug ID: BUG-101
+Title: Login button not working
+Description: User cannot log in after entering valid credentials.
+Reproduction Steps: Open login page, enter credentials and click Login.
+Status: Open

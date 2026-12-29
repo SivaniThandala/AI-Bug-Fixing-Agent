@@ -1,0 +1,5 @@
+Bug ID: BUG-104
+Title: Application loading slowly
+Description: Application takes too long to load the home page.
+Reproduction Steps: Open the application home page and observe loading time.
+Status: Open

@@ -1,0 +1,5 @@
+Bug ID: BUG-108
+Title: Application crashes when saving profile
+Description: Application crashes when the user tries to save profile information.
+Reproduction Steps: Open profile page, update details and click Save.
+Status: Open

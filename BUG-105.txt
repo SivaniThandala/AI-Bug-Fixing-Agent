@@ -1,0 +1,5 @@
+Bug ID: BUG-105
+Title: Registration form not submitting
+Description: User cannot submit the registration form after entering valid details.
+Reproduction Steps: Open registration page, fill all required fields and click Submit.
+Status: Open

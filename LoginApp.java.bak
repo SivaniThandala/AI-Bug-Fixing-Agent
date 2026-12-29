@@ -1,0 +1,25 @@
+
+public class LoginApp {
+
+    public static boolean login(String username, String password) {
+
+        // BUG: Incorrect password validation
+        if (username.equals("admin") && password.equals("wrong123")) {
+            return true;
+        }
+
+        return false;
+    }
+
+    public static void main(String[] args) {
+
+        String username = "admin";
+        String password = "admin123";
+
+        if (login(username, password)) {
+            System.out.println("Login Successful!");
+        } else {
+            System.out.println("Login Failed!");
+        }
+    }
+}
