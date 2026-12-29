@@ -10,58 +10,72 @@ public class BugTicketReader {
         Path filePath = Path.of("bug-reports", fileName);
 
         try {
-
             String content = Files.readString(filePath);
 
-            String bugId = extractValue(content, "BUG ID:");
-            String title = extractValue(content, "TITLE:");
-            String priority = extractValue(content, "PRIORITY:");
-            String module = extractValue(content, "MODULE:");
-            String description = extractSection(content, "DESCRIPTION:", "REPRODUCTION STEPS:");
-            String steps = extractSection(content, "REPRODUCTION STEPS:", "EXPECTED RESULT:");
-            String expected = extractSection(content, "EXPECTED RESULT:", "ACTUAL RESULT:");
-            String actual = extractSection(content, "ACTUAL RESULT:", "AFFECTED FILE:");
-            String affectedFile = extractValue(content, "AFFECTED FILE:");
-            String status = extractValue(content, "STATUS:");
+            String bugId = extractValue(content, "Bug ID:", "BUG ID:");
+            String title = extractValue(content, "Title:", "TITLE:");
+            String priority = extractValue(content, "Priority:", "PRIORITY:");
+            String module = extractValue(content, "Module:", "MODULE:");
+
+            String description = extractSection(
+                content, "Description:", "Reproduction Steps:"
+            );
+
+            String steps = extractSection(
+                content, "Reproduction Steps:", "Expected Result:"
+            );
+
+            String expected = extractSection(
+                content, "Expected Result:", "Actual Result:"
+            );
+
+            String actual = extractSection(
+                content, "Actual Result:", "Affected File:"
+            );
+
+            String affectedFile = extractValue(
+                content, "Affected File:", "AFFECTED FILE:"
+            );
+
+            String status = extractValue(content, "Status:", "STATUS:");
 
             return new BugTicket(
-                bugId,
-                title,
-                priority,
-                module,
-                description,
-                steps,
-                expected,
-                actual,
-                affectedFile,
-                status
+                bugId, title, priority, module, description, steps,
+                expected, actual, affectedFile, status
             );
 
         } catch (IOException e) {
-
             System.out.println("Unable to read bug ticket: " + e.getMessage());
             return null;
         }
     }
 
-    private String extractValue(String content, String label) {
+    
+private String extractValue(String content, String... labels) {
 
     String[] lines = content.split("\\R");
 
     for (int i = 0; i < lines.length; i++) {
 
-        if (lines[i].startsWith(label)) {
+        String trimmed = lines[i].trim();
 
-            String value = lines[i].substring(label.length()).trim();
+        for (String label : labels) {
 
-            if (!value.isEmpty()) {
-                return value;
-            }
+            if (trimmed.toLowerCase().startsWith(
+                    label.toLowerCase())) {
 
-            for (int j = i + 1; j < lines.length; j++) {
+                String value = trimmed.substring(label.length()).trim();
 
-                if (!lines[j].trim().isEmpty()) {
-                    return lines[j].trim();
+                if (!value.isEmpty()) {
+                    return value;
+                }
+
+                // Read the next non-empty line
+                for (int j = i + 1; j < lines.length; j++) {
+
+                    if (!lines[j].trim().isEmpty()) {
+                        return lines[j].trim();
+                    }
                 }
             }
         }
@@ -70,25 +84,39 @@ public class BugTicketReader {
     return "";
 }
 
+
     private String extractSection(
-            String content,
-            String startLabel,
-            String endLabel) {
+            String content, String startLabel, String endLabel) {
 
-        int start = content.indexOf(startLabel);
+        String[] lines = content.split("\\R");
+        StringBuilder value = new StringBuilder();
+        boolean capturing = false;
 
-        if (start == -1) {
-            return "";
+        for (String line : lines) {
+
+            String trimmed = line.trim();
+
+            if (trimmed.equalsIgnoreCase(startLabel)) {
+                capturing = true;
+                continue;
+            }
+
+            if (capturing && trimmed.equalsIgnoreCase(endLabel)) {
+                break;
+            }
+
+            if (capturing && !trimmed.isEmpty()) {
+                if (value.length() > 0) {
+                    value.append("\n");
+                }
+                value.append(trimmed);
+            }
         }
 
-        start += startLabel.length();
-
-        int end = content.indexOf(endLabel, start);
-
-        if (end == -1) {
-            return content.substring(start).trim();
+        if (value.length() == 0) {
+            return extractValue(content, startLabel);
         }
 
-        return content.substring(start, end).trim();
+        return value.toString();
     }
 }
